@@ -1,9 +1,15 @@
+x-release: &release ${RELEASE_TAG:-v1.0.0}
+
 services:
   plazma-api:
     networks: [dokploy-network]
     build:
       context: .
-      dockerfile: backend/Dockerfile
+      dockerfile: Dockerfile.dokploy
+      target: backend
+      args:
+        RELEASE_TAG: *release
+        COMPONENT: backend
     labels:
       - "traefik.enable=false"
     restart: unless-stopped
@@ -37,9 +43,11 @@ services:
       - "traefik.http.middlewares.plazma-online-https.redirectscheme.scheme=https"
     build:
       context: .
-      dockerfile: frontend/Dockerfile
+      dockerfile: Dockerfile.dokploy
+      target: frontend
       args:
-        API_ORIGIN: http://plazma-api:3001
+        RELEASE_TAG: *release
+        COMPONENT: frontend
     restart: unless-stopped
     depends_on:
       plazma-api:

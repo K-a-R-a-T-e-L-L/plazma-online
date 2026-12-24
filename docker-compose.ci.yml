@@ -1,0 +1,12 @@
+services:
+  backend:
+    networks:
+      default:
+        aliases:
+          - plazma-api
+  frontend:
+    build:
+      args:
+        API_ORIGIN: http://plazma-api:3001
+    environment:
+      API_ORIGIN: http://plazma-api:3001
