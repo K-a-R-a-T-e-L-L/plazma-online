@@ -1,0 +1,26 @@
+{
+  "name": "backend",
+  "private": true,
+  "scripts": {
+    "dev": "tsc && node --env-file-if-exists=.env dist/main.js",
+    "build": "tsc",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "db:migrate": "tsc && node --env-file-if-exists=.env dist/database/migrate.js",
+    "db:seed": "tsc && node --env-file-if-exists=.env dist/database/seed.js"
+  },
+  "dependencies": {
+    "@nestjs/common": "11.1.11",
+    "@nestjs/core": "11.1.11",
+    "@nestjs/jwt": "11.0.2",
+    "@nestjs/platform-express": "11.1.11",
+    "@nestjs/swagger": "11.2.3",
+    "pg": "8.23.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "24",
+    "@types/pg": "8.15.5",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "object",
+  "properties": { "accessExpiresAt": { "type": "number" } },
+  "required": ["accessExpiresAt"],
+  "x-readme-ref-name": "SessionDto"
+}

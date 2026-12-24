@@ -1,0 +1,81 @@
+{
+  "type": "object",
+  "properties": {
+    "number": { "type": "string" },
+    "stage": {
+      "type": "string",
+      "enum": ["received", "matching", "ready", "confirmed"]
+    },
+    "paymentStatus": { "type": "string", "enum": ["paid", "unpaid"] },
+    "currency": { "type": "string" },
+    "processedCount": { "type": "number" },
+    "totalCount": { "type": "number" },
+    "totalKopecks": { "type": "number" },
+    "payer": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "inn": { "type": "string" },
+        "kpp": { "type": "string" },
+        "address": { "type": "string" },
+        "email": { "type": "string" },
+        "note": { "type": "string" }
+      },
+      "required": ["name", "inn", "kpp", "address", "email", "note"],
+      "x-readme-ref-name": "PayerDto"
+    },
+    "invoice": {
+      "type": "object",
+      "properties": {
+        "number": { "type": "string" },
+        "filename": { "type": "string" }
+      },
+      "required": ["number", "filename"],
+      "x-readme-ref-name": "InvoiceDto"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "number" },
+          "clientName": { "type": "string" },
+          "supplierName": { "type": "string", "nullable": true },
+          "supplierSku": { "type": "string", "nullable": true },
+          "quantity": { "type": "number" },
+          "unit": { "type": "string" },
+          "unitPriceKopecks": { "type": "number", "nullable": true },
+          "lineTotalKopecks": { "type": "number", "nullable": true },
+          "shippingEta": { "type": "string", "nullable": true },
+          "status": { "type": "string", "enum": ["pending", "matched"] }
+        },
+        "required": [
+          "id",
+          "clientName",
+          "supplierName",
+          "supplierSku",
+          "quantity",
+          "unit",
+          "unitPriceKopecks",
+          "lineTotalKopecks",
+          "shippingEta",
+          "status"
+        ],
+        "x-readme-ref-name": "ItemDto"
+      }
+    }
+  },
+  "required": [
+    "number",
+    "stage",
+    "paymentStatus",
+    "currency",
+    "processedCount",
+    "totalCount",
+    "totalKopecks",
+    "payer",
+    "invoice",
+    "items"
+  ],
+  "x-readme-ref-name": "OrderDto"
+}

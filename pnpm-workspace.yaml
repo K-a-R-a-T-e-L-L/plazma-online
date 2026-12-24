@@ -1,0 +1,16 @@
+packages:
+  - frontend
+  - backend
+
+allowBuilds:
+  sharp: true
+  '@swc/core': true
+  esbuild: true
+  '@nestjs/core': false
+  unrs-resolver: true
+  '@scarf/scarf': false
+  es5-ext: false
+
+minimumReleaseAgeExclude:
+  - '@mantine/core@9.9.2'
+  - '@mantine/hooks@9.9.2'

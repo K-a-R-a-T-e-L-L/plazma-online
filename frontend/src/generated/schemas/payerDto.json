@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "properties": {
+    "name": { "type": "string" },
+    "inn": { "type": "string" },
+    "kpp": { "type": "string" },
+    "address": { "type": "string" },
+    "email": { "type": "string" },
+    "note": { "type": "string" }
+  },
+  "required": ["name", "inn", "kpp", "address", "email", "note"],
+  "x-readme-ref-name": "PayerDto"
+}

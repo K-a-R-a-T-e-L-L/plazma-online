@@ -1,0 +1,14 @@
+{
+  "name": "plazma-online",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "pnpm --filter frontend dev",
+    "dev:backend": "pnpm --filter backend dev",
+    "db:migrate": "pnpm --filter backend db:migrate",
+    "db:seed": "pnpm --filter backend db:seed",
+    "build": "pnpm -r build",
+    "lint": "pnpm --filter frontend lint",
+    "generate:api": "pnpm --filter frontend generate:api"
+  }
+}

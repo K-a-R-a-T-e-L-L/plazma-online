@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "number": { "type": "string" },
+    "filename": { "type": "string" }
+  },
+  "required": ["number", "filename"],
+  "x-readme-ref-name": "InvoiceDto"
+}
