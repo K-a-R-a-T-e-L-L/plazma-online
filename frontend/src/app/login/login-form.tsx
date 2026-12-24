@@ -1,5 +1,6 @@
 'use client';
 
+import { useMounted } from '@mantine/hooks';
 import Link from 'next/link';
 import { useState, type FormEvent } from 'react';
 import { ActionIcon, Button, CopyButton, PasswordInput, TextInput } from '@mantine/core';
@@ -31,6 +32,7 @@ function Credential({ label, value }: { label: string; value: string }) {
 }
 
 export function LoginForm({ demo }: { demo: CredentialsDto | null }) {
+  const mounted = useMounted();
   const [values, setValues] = useState({ login: '', password: '' });
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -99,6 +101,7 @@ export function LoginForm({ demo }: { demo: CredentialsDto | null }) {
               size="md"
               color="teal.8"
               loading={submitting}
+              disabled={!mounted}
               leftSection={<IconLogin size={19} aria-hidden />}
             >
               Войти
@@ -112,7 +115,7 @@ export function LoginForm({ demo }: { demo: CredentialsDto | null }) {
               <Button
                 variant="light"
                 fullWidth
-                disabled={submitting}
+                disabled={!mounted || submitting}
                 onClick={() => {
                   setValues(demo);
                   setError('');

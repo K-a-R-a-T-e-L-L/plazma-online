@@ -9,6 +9,8 @@
     "db:seed": "pnpm --filter backend db:seed",
     "build": "pnpm -r build",
     "lint": "pnpm --filter frontend lint",
-    "generate:api": "pnpm --filter frontend generate:api"
+    "generate:api": "pnpm --filter frontend generate:api",
+    "test:e2e": "pnpm --filter frontend exec playwright test",
+    "test:types": "pnpm --filter frontend exec tsc --noEmit -p tsconfig.e2e.json"
   }
 }

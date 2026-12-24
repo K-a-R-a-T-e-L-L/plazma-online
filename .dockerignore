@@ -9,3 +9,6 @@
 **/*.log
 **/.pnpm-store
 **/.turbo
+**/test-results
+**/playwright-report
+**/blob-report

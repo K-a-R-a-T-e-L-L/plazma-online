@@ -7,3 +7,6 @@ dist/
 !.env.example
 *.log
 frontend/next-env.d.ts
+test-results/
+playwright-report/
+blob-report/
